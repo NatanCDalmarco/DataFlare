@@ -1,0 +1,35 @@
+package com.dataflare.platform.observability;
+
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.util.UUID;
+import org.slf4j.MDC;
+import org.springframework.stereotype.Component;
+import org.springframework.util.StringUtils;
+import org.springframework.web.filter.OncePerRequestFilter;
+
+@Component
+public class CorrelationIdFilter extends OncePerRequestFilter {
+
+	@Override
+	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
+		throws ServletException, IOException {
+		String correlationId = resolveCorrelationId(request);
+		response.setHeader(CorrelationIdContext.HEADER_NAME, correlationId);
+
+		try (MDC.MDCCloseable ignored = MDC.putCloseable(CorrelationIdContext.MDC_KEY, correlationId)) {
+			filterChain.doFilter(request, response);
+		}
+	}
+
+	private String resolveCorrelationId(HttpServletRequest request) {
+		String incoming = request.getHeader(CorrelationIdContext.HEADER_NAME);
+		if (StringUtils.hasText(incoming)) {
+			return incoming.trim();
+		}
+		return UUID.randomUUID().toString();
+	}
+}

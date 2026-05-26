@@ -1,0 +1,26 @@
+package com.dataflare.platform.config;
+
+import com.dataflare.platform.error.ApiErrorResponseWriter;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.web.AuthenticationEntryPoint;
+import org.springframework.stereotype.Component;
+
+@Component
+public class RestAuthenticationEntryPoint implements AuthenticationEntryPoint {
+
+	private final ApiErrorResponseWriter apiErrorResponseWriter;
+
+	public RestAuthenticationEntryPoint(ApiErrorResponseWriter apiErrorResponseWriter) {
+		this.apiErrorResponseWriter = apiErrorResponseWriter;
+	}
+
+	@Override
+	public void commence(HttpServletRequest request, HttpServletResponse response, AuthenticationException authException) throws IOException, ServletException {
+		apiErrorResponseWriter.write(response, HttpStatus.UNAUTHORIZED, "AUTHENTICATION_REQUIRED", "Authentication is required to access this resource.");
+	}
+}

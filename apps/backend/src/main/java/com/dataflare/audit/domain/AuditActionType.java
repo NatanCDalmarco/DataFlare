@@ -1,0 +1,12 @@
+package com.dataflare.audit.domain;
+
+public enum AuditActionType {
+    EVENT_CREATED,
+    EVENT_UPDATED,
+    EVENT_SUBMITTED,
+    ATTACHMENT_REGISTERED,
+    WORKFLOW_REVIEW_STARTED,
+    WORKFLOW_SENT_BACK,
+    WORKFLOW_APPROVED,
+    WORKFLOW_REJECTED
+}

@@ -1,0 +1,192 @@
+@import '@fontsource/space-grotesk/400.css';
+@import '@fontsource/space-grotesk/500.css';
+@import '@fontsource/space-grotesk/700.css';
+@import '@fontsource/source-serif-4/400.css';
+@import '@fontsource/source-serif-4/600.css';
+
+:root {
+  color-scheme: dark;
+  font-family: 'Space Grotesk', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #eef2f8;
+  background:
+    radial-gradient(circle at 8% 14%, rgba(100, 136, 255, 0.18), transparent 26%),
+    radial-gradient(circle at 88% 12%, rgba(255, 126, 88, 0.16), transparent 18%),
+    radial-gradient(circle at 74% 74%, rgba(153, 109, 255, 0.12), transparent 24%),
+    linear-gradient(180deg, #0a0d15 0%, #0c1018 48%, #090c13 100%);
+  --glass-panel-bg: transparent;
+  --glass-panel-border: transparent;
+  --glass-panel-shadow: none;
+  --glass-panel-shadow-strong: none;
+  --content-panel-bg: linear-gradient(180deg, rgba(33, 37, 45, 0.98), rgba(27, 31, 38, 0.98));
+  --content-panel-border: rgba(255, 255, 255, 0.05);
+  --content-panel-shadow: 0 18px 38px rgba(6, 8, 14, 0.2);
+  --page-shell-bg: linear-gradient(180deg, rgba(24, 27, 34, 0.98), rgba(18, 21, 27, 0.98));
+  --page-shell-border: rgba(255, 255, 255, 0.05);
+  --page-shell-shadow: 0 30px 72px rgba(6, 8, 14, 0.34);
+  --glass-text-muted: rgba(238, 242, 248, 0.64);
+  --glass-accent-orange: #ff8f63;
+  --glass-accent-amber: #97b0ff;
+  --glass-accent-lead: #4f5a70;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: transparent;
+}
+
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  pointer-events: none;
+  inset: auto;
+  z-index: -2;
+  border-radius: 999px;
+  filter: blur(76px);
+  opacity: 0.46;
+  animation: drift 22s ease-in-out infinite alternate;
+}
+
+body::before {
+  top: 4%;
+  left: -8%;
+  width: 34rem;
+  height: 34rem;
+  background: radial-gradient(circle at 48% 48%, rgba(115, 154, 255, 0.38), rgba(115, 154, 255, 0.16), rgba(115, 154, 255, 0));
+}
+
+body::after {
+  bottom: -10%;
+  right: -6%;
+  width: 30rem;
+  height: 30rem;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 125, 88, 0.3), rgba(255, 125, 88, 0.12), rgba(255, 125, 88, 0));
+  animation-duration: 28s;
+}
+
+#root {
+  position: relative;
+  isolation: isolate;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(127, 163, 255, 0.58), rgba(86, 97, 118, 0.48));
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.glass-panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--glass-panel-border);
+  background: var(--glass-panel-bg);
+  box-shadow: var(--glass-panel-shadow);
+}
+
+.glass-panel::after {
+  display: none;
+}
+
+.glass-panel--strong {
+  box-shadow: var(--glass-panel-shadow-strong);
+}
+
+.content-panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--content-panel-border);
+  background: var(--content-panel-bg);
+  box-shadow: var(--content-panel-shadow);
+}
+
+.content-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 18%);
+}
+
+.app-page-surface {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--page-shell-border);
+  background: var(--page-shell-bg);
+  box-shadow: var(--page-shell-shadow);
+}
+
+.app-page-surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 14%);
+}
+
+.glass-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.42rem 0.82rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: none;
+}
+
+.glass-highlight {
+  background: linear-gradient(120deg, #ffd4ae 0%, #f28a2e 38%, #ffb66c 68%, #fff2e1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-16px, 18px, 0) scale(1.06);
+  }
+}
