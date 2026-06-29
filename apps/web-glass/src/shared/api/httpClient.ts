@@ -2,7 +2,26 @@ import axios from 'axios'
 import { clearAuthSession, getAccessToken, getRefreshToken, writeAuthSession } from '../../features/auth/application/authStorage'
 import type { AuthSession } from '../../features/auth/model/auth'
 
-export const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:38080/api/v1'
+const DEFAULT_API_BASE_URL = 'http://localhost:38080/api/v1'
+const API_BASE_PATH = '/api/v1'
+
+export function resolveApiBaseUrl(baseUrl?: string) {
+  const configuredBaseUrl = baseUrl?.trim()
+
+  if (!configuredBaseUrl) {
+    return DEFAULT_API_BASE_URL
+  }
+
+  const normalizedBaseUrl = configuredBaseUrl.replace(/\/+$/, '')
+
+  if (normalizedBaseUrl.endsWith(API_BASE_PATH)) {
+    return normalizedBaseUrl
+  }
+
+  return `${normalizedBaseUrl}${API_BASE_PATH}`
+}
+
+export const apiBaseUrl = resolveApiBaseUrl(import.meta.env.VITE_API_BASE_URL)
 
 export const authHttpClient = axios.create({
   baseURL: apiBaseUrl,
