@@ -747,14 +747,14 @@ SELECT
     'EVENT',
     'EVENT_CREATED',
     'EVENT',
-    event_id,
-    created_by_user_id,
+    seed.event_id,
+    seed.created_by_user_id,
     actor.display_name,
     actor.email,
     'seed-extra-event-created-' || seed_key::text,
-    jsonb_build_object('eventId', event_id)::text,
-    created_at,
-    created_at
+    jsonb_build_object('eventId', seed.event_id)::text,
+    seed.created_at,
+    seed.created_at
 FROM demo_seed_extra_events seed
 JOIN identity.user_account actor ON actor.id = seed.created_by_user_id
 UNION ALL
@@ -763,14 +763,14 @@ SELECT
     'EVENT',
     'EVENT_SUBMITTED',
     'EVENT',
-    event_id,
-    submitted_by_user_id,
+    seed.event_id,
+    seed.submitted_by_user_id,
     actor.display_name,
     actor.email,
     'seed-extra-event-submitted-' || seed_key::text,
-    jsonb_build_object('eventId', event_id)::text,
-    submitted_at,
-    submitted_at
+    jsonb_build_object('eventId', seed.event_id)::text,
+    seed.submitted_at,
+    seed.submitted_at
 FROM demo_seed_extra_events seed
 JOIN identity.user_account actor ON actor.id = seed.submitted_by_user_id
 WHERE submitted_by_user_id IS NOT NULL
@@ -780,14 +780,14 @@ SELECT
     'WORKFLOW',
     'WORKFLOW_REVIEW_STARTED',
     'WORKFLOW',
-    workflow_id,
-    review_actor_user_id,
+    seed.workflow_id,
+    seed.review_actor_user_id,
     actor.display_name,
     actor.email,
     'seed-extra-review-started-' || seed_key::text,
-    jsonb_build_object('workflowId', workflow_id, 'eventId', event_id)::text,
-    review_started_at,
-    review_started_at
+    jsonb_build_object('workflowId', seed.workflow_id, 'eventId', seed.event_id)::text,
+    seed.review_started_at,
+    seed.review_started_at
 FROM demo_seed_extra_events seed
 JOIN identity.user_account actor ON actor.id = seed.review_actor_user_id
 WHERE review_actor_user_id IS NOT NULL
@@ -801,14 +801,14 @@ SELECT
         WHEN 'REJECTED' THEN 'WORKFLOW_REJECTED'
     END,
     'WORKFLOW',
-    workflow_id,
-    final_actor_user_id,
+    seed.workflow_id,
+    seed.final_actor_user_id,
     actor.display_name,
     actor.email,
     'seed-extra-final-workflow-' || seed_key::text,
-    jsonb_build_object('workflowId', workflow_id, 'eventId', event_id)::text,
-    last_workflow_action_at,
-    last_workflow_action_at
+    jsonb_build_object('workflowId', seed.workflow_id, 'eventId', seed.event_id)::text,
+    seed.last_workflow_action_at,
+    seed.last_workflow_action_at
 FROM demo_seed_extra_events seed
 JOIN identity.user_account actor ON actor.id = seed.final_actor_user_id
 WHERE event_status IN ('SENT_BACK', 'APPROVED', 'REJECTED')
